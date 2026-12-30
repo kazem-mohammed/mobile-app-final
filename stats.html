@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e6b5e">
+<meta name="robots" content="noindex">
+<title>إحصائيات موقع مذاكرة Mobile App</title>
+<style>
+:root {
+  --q-bg: #f4f6f3;
+  --q-card: #ffffff;
+  --q-ink: #16241f;
+  --q-ink-2: #4d5f57;
+  --q-ink-3: #7d8b84;
+  --q-line: #e0e6e1;
+  --q-accent: #0e6b5e;
+  --q-accent-2: #0b5449;
+  --q-accent-soft: #e6f2ee;
+  --q-radius: 16px;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--q-bg);
+  color: var(--q-ink);
+  font-family: "SF Arabic", "Geeza Pro", "Noto Naskh Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+
+.s-wrap {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 0 16px calc(28px + env(safe-area-inset-bottom));
+}
+
+/* top bar */
+.s-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0 8px;
+}
+.s-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid var(--q-line);
+  background: var(--q-card);
+  color: var(--q-ink-2);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.s-back:active { background: var(--q-accent-soft); }
+.s-topbar-title { font-size: 15px; font-weight: 600; color: var(--q-ink-2); }
+
+/* hero */
+.s-hero { padding: 6px 2px 16px; }
+.s-hero-title { font-size: 25px; line-height: 1.25; margin: 0 0 6px; font-weight: 700; }
+.s-hero-sub { margin: 0; font-size: 14px; color: var(--q-ink-2); }
+
+/* cards */
+.s-card {
+  background: var(--q-card);
+  border: 1px solid var(--q-line);
+  border-radius: var(--q-radius);
+  padding: 16px;
+}
+.s-label { font-size: 13px; color: var(--q-ink-3); font-weight: 600; margin-bottom: 4px; }
+
+.s-total { padding: 18px 18px 16px; }
+.s-big {
+  font-size: 46px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--q-accent);
+}
+.s-big-unit { font-size: 15px; font-weight: 600; color: var(--q-ink-2); margin-top: 4px; }
+
+.s-row { display: flex; gap: 10px; margin-top: 10px; }
+.s-row .s-card { flex: 1; }
+.s-num {
+  font-size: 30px;
+  line-height: 1.15;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.s-h2 {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--q-ink-3);
+  margin: 20px 2px 10px;
+}
+
+/* chart */
+.s-chart { padding: 16px 14px 12px; }
+.s-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 132px;
+}
+.s-bar-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  gap: 6px;
+}
+.s-bar-val {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--q-ink-2);
+  font-variant-numeric: tabular-nums;
+  height: 14px;
+}
+.s-bar-track {
+  width: 100%;
+  max-width: 34px;
+  height: 84px;
+  display: flex;
+  align-items: flex-end;
+  border-radius: 8px;
+  background: #f2f5f2;
+  overflow: hidden;
+}
+.s-bar-fill {
+  width: 100%;
+  border-radius: 8px;
+  background: #b9d3cb;
+  transition: height .3s ease;
+}
+.s-bar-col.is-today .s-bar-fill { background: var(--q-accent); }
+.s-bar-day {
+  font-size: 10.5px;
+  color: var(--q-ink-3);
+  white-space: nowrap;
+}
+.s-bar-col.is-today .s-bar-day { color: var(--q-accent); font-weight: 700; }
+
+/* pages */
+.s-pages { padding: 6px 4px; }
+.s-page {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 12px;
+  border-bottom: 1px solid var(--q-line);
+}
+.s-page:last-child { border-bottom: 0; }
+.s-page-rank {
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  border-radius: 9px;
+  background: var(--q-accent-soft);
+  color: var(--q-accent);
+  font-size: 12.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+}
+.s-page-main { flex: 1; min-width: 0; }
+.s-page-name {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--q-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.s-page-bar { height: 5px; border-radius: 999px; background: #eef2ee; margin-top: 7px; overflow: hidden; }
+.s-page-fill { height: 100%; border-radius: 999px; background: var(--q-accent); }
+.s-page-n {
+  flex: 0 0 auto;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--q-ink);
+  font-variant-numeric: tabular-nums;
+}
+.s-empty { padding: 18px 12px; font-size: 14px; color: var(--q-ink-3); text-align: center; }
+
+.s-foot {
+  margin: 18px 2px 0;
+  font-size: 12px;
+  color: var(--q-ink-3);
+  line-height: 1.7;
+}
+.s-note {
+  margin: 12px 0 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--q-accent-soft);
+  color: var(--q-accent-2);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.s-how { padding: 6px 14px; }
+.s-how-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 0;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--q-ink-2);
+  border-bottom: 1px solid var(--q-line);
+}
+.s-how-row:last-child { border-bottom: 0; }
+.s-how-row b { color: var(--q-ink); }
+.s-how-dot {
+  flex: 0 0 7px;
+  width: 7px;
+  height: 7px;
+  margin-top: 8px;
+  border-radius: 50%;
+  background: var(--q-accent);
+}
+.s-skel { color: #c3ccc6; }
+</style>
+</head>
+<body>
+<div class="s-wrap">
+  <div class="s-topbar">
+    <a class="s-back" href="./">رجوع للموقع</a>
+    <div class="s-topbar-title">إحصائيات موقع مذاكرة Mobile App</div>
+  </div>
+
+  <div class="s-hero">
+    <h1 class="s-hero-title">أرقام الزوار</h1>
+    <p class="s-hero-sub">العدّاد بدأ من 30 ديسمبر 2026، والزيارات اللي قبله ما اتحسبتش.</p>
+  </div>
+
+  <div class="s-card s-total">
+    <div class="s-label">إجمالي زيارات الموقع</div>
+    <div class="s-big" id="total">—</div>
+    <div class="s-big-unit" id="total-unit">زيارة من أول ما العدّاد اتفعّل</div>
+  </div>
+
+  <div class="s-row">
+    <div class="s-card">
+      <div class="s-label">النهاردة</div>
+      <div class="s-num" id="today">—</div>
+    </div>
+    <div class="s-card">
+      <div class="s-label">آخر ٧ أيام</div>
+      <div class="s-num" id="week">—</div>
+    </div>
+    <div class="s-card">
+      <div class="s-label">زوار مختلفين</div>
+      <div class="s-num" id="unique">—</div>
+    </div>
+  </div>
+
+  <h2 class="s-h2">آخر ٧ أيام</h2>
+  <div class="s-card s-chart">
+    <div class="s-bars" id="bars"></div>
+  </div>
+
+  <h2 class="s-h2">إزاي الرقم بيزيد</h2>
+  <div class="s-card s-how" id="how">
+    <div class="s-how-row"><span class="s-how-dot"></span><span>كل مرة حد يفتح الموقع، زيارات النهارده والإجمالي بيزيدوا <b>١</b> — مرة واحدة لكل جلسة متصفح.</span></div>
+    <div class="s-how-row"><span class="s-how-dot"></span><span>«زوار مختلفين» بيتحسب مرة واحدة لكل متصفح، والأرقام بتتحدّث <b>لحظة بلحظة</b>.</span></div>
+    <div class="s-how-row"><span class="s-how-dot"></span><span>العدّاد بيسجّل <b>عدد بس</b>: مفيش أسماء ولا بيانات شخصية.</span></div>
+  </div>
+
+  <p class="s-note" id="note" hidden></p>
+
+  <p class="s-foot" id="foot">آخر تحديث: —</p>
+</div>
+
+<script>
+(function () {
+  var NS = 'kazem-mohammed.github.io';
+  var API = 'https://abacus.jasoncameron.dev';
+  var TZ = 'Africa/Cairo';
+  var DAYS = ['الأحد', 'الاتنين', 'التلات', 'الأربع', 'الخميس', 'الجمعة', 'السبت'];
+  var nf = new Intl.NumberFormat('en-US');
+
+  function fmt(n) { return nf.format(n); }
+
+  function todayKey() {
+    try {
+      return new Date().toLocaleDateString('en-CA', { timeZone: TZ });
+    } catch (e) {
+      return new Date().toISOString().slice(0, 10);
+    }
+  }
+
+  function addDays(ymd, delta) {
+    var p = String(ymd).split('-');
+    var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+    d.setUTCDate(d.getUTCDate() + delta);
+    return d.toISOString().slice(0, 10);
+  }
+
+  function lastDays(n) {
+    var t = todayKey();
+    var out = [];
+    for (var i = n - 1; i >= 0; i--) out.push(addDays(t, -i));
+    return out;
+  }
+
+  function url(path) {
+    return API + path + (path.indexOf('?') < 0 ? '?' : '&') + 't=' + Date.now();
+  }
+
+  function getCount(key) {
+    return fetch(url('/get/' + NS + '/' + key), { cache: 'no-store' })
+      .then(function (r) {
+        if (r.status === 404) return 0;          // counter not created yet
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function (j) { return Number(j && j.value) || 0; });
+  }
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function setNum(id, v) {
+    var n = document.getElementById(id);
+    if (!n) return;
+    if (v == null) { n.textContent = '—'; return; }
+    n.textContent = fmt(v);
+  }
+
+  function renderChart(days) {
+    var bars = document.getElementById('bars');
+    bars.innerHTML = '';
+    if (!days || !days.length) {
+      bars.appendChild(el('div', 's-empty', 'لسه مفيش زيارات في آخر ٧ أيام'));
+      return;
+    }
+    var max = 0;
+    days.forEach(function (d) { if (d.count > max) max = d.count; });
+    if (max <= 0) max = 1;
+    days.forEach(function (d, i) {
+      var col = el('div', 's-bar-col');
+      if (i === days.length - 1) col.className += ' is-today';
+      col.appendChild(el('div', 's-bar-val', fmt(d.count)));
+      var track = el('div', 's-bar-track');
+      var fill = el('div', 's-bar-fill');
+      var h = d.count > 0 ? Math.max(6, Math.round((d.count / max) * 84)) : 3;
+      fill.style.height = h + 'px';
+      track.appendChild(fill);
+      col.appendChild(track);
+      var dt = new Date(d.date + 'T12:00:00Z');
+      var label = isNaN(dt.getTime()) ? d.date : DAYS[dt.getUTCDay()] + ' ' + dt.getUTCDate();
+      col.appendChild(el('div', 's-bar-day', label));
+      bars.appendChild(col);
+    });
+  }
+
+  function renderFoot() {
+    var foot = document.getElementById('foot');
+    var now = new Date();
+    var s;
+    try {
+      s = now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit', timeZone: TZ });
+    } catch (e) {
+      s = now.toISOString().slice(11, 16);
+    }
+    foot.textContent = 'آخر تحديث: ' + s + ' بتوقيت القاهرة — الأرقام بتتحدّث لحظة بلحظة.';
+  }
+
+  function note(msg) {
+    var n = document.getElementById('note');
+    if (!msg) { n.hidden = true; n.textContent = ''; return; }
+    n.textContent = msg;
+    n.hidden = false;
+  }
+
+  function render(data) {
+    setNum('total', data.total);
+    setNum('today', data.today);
+    setNum('week', data.last7);
+    setNum('unique', data.unique);
+    renderChart(data.days);
+    renderFoot();
+  }
+
+  function fail(msg) {
+    document.getElementById('bars').innerHTML = '';
+    document.getElementById('bars').appendChild(el('div', 's-empty', '—'));
+    setNum('total', null);
+    setNum('today', null);
+    setNum('week', null);
+    setNum('unique', null);
+    note(msg);
+  }
+
+  function load() {
+    var days = lastDays(7);
+    var jobs = [getCount('mobileapp-total'), getCount('mobileapp-unique')].concat(days.map(function (d) { return getCount('mobileapp-' + d); }));
+
+    Promise.all(jobs)
+      .then(function (vals) {
+        var total = vals[0];
+        var unique = vals[1];
+        var dayVals = vals.slice(2).map(function (v, i) { return { date: days[i], count: v }; });
+        var today = dayVals[dayVals.length - 1].count;
+        var last7 = dayVals.reduce(function (a, b) { return a + b.count; }, 0);
+        render({ total: total, today: today, last7: last7, unique: unique, days: dayVals });
+      })
+      .catch(function () {
+        fail('مش قادر أجيب الأرقام دلوقتي. جرّب تحديث الصفحة بعد شوية.');
+      });
+  }
+
+  load();
+  setInterval(load, 60000);
+})();
+</script>
+</body>
+</html>
