@@ -1,0 +1,43 @@
+{
+  "name": "موقع مذاكرة Mobile App | Mobile App Study",
+  "short_name": "مذاكرة Mobile",
+  "description": "شرح المحاضرات الست، اختصارات وتعريفات وفلاش كاردز، أسئلة MCQ محلولة بالشرح، تدريب كود، و3 نماذج امتحان 60 درجة لفاينل Mobile Application — بيشتغل من غير نت بعد أول زيارة. Mobile Application final study site that works offline after the first visit.",
+  "lang": "ar",
+  "dir": "rtl",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#eef2ec",
+  "theme_color": "#0b6b5c",
+  "categories": [
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
